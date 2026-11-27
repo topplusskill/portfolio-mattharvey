@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Harvey | Senior AI & Data Scientist</title>
+<meta name="description" content="Michael Harvey is a Senior AI & Data Scientist specializing in machine learning, LLM training and evaluation, RLHF, and RAG systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --panel:#ffffff; --ink:#0f1b2d; --muted:#4d5b70; --line:#cfd8e3; --accent:#2446e0; --accent-ink:#ffffff; --chip:#e1e8f2; --sky1:#bcd3ee; --sky2:#f3f7fc; --sun:#ffd66b; --cloud:#ffffff; --m1:#a9bdd6; --m2:#7f9bbd; --m3:#2f4f73; --lake1:#7aa8d6; --lake2:#3d6c9f; --snow:#ffffff;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1522;--panel:#152033;--ink:#e8eef8;--muted:#a3b1c6;--line:#27354d;--accent:#7f9bff;--accent-ink:#0e1522;--chip:#1d2b43;--sky1:#090f1d;--sky2:#1b2a4a;--sun:#d9e3ff;--cloud:#2a3a5c;--m1:#26385c;--m2:#1d2c4a;--m3:#0f192c;--lake1:#1a2f52;--lake2:#0b182d;--snow:#9fb4d8}
+}
+:root[data-theme="dark"]{--bg:#0e1522;--panel:#152033;--ink:#e8eef8;--muted:#a3b1c6;--line:#27354d;--accent:#7f9bff;--accent-ink:#0e1522;--chip:#1d2b43;--sky1:#090f1d;--sky2:#1b2a4a;--sun:#d9e3ff;--cloud:#2a3a5c;--m1:#26385c;--m2:#1d2c4a;--m3:#0f192c;--lake1:#1a2f52;--lake2:#0b182d;--snow:#9fb4d8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:3.75rem}
+.nav .mark{font-family:var(--display);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--muted);font-weight:600}
+.nav ul a:hover{color:var(--ink)}
+.theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;width:2.25rem;height:2.25rem;cursor:pointer;display:grid;place-items:center}
+.theme svg{width:1.1rem;height:1.1rem}
+.nav .right{display:flex;gap:1rem;align-items:center}
+
+/* hero */
+.hero{padding:5rem 0 4rem}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(3rem,10vw,7.5rem);line-height:.95;letter-spacing:-.03em;margin:0 0 1.5rem}
+.role{font-family:var(--display);font-weight:500;font-size:clamp(1.15rem,2.6vw,1.6rem);margin:0 0 .35rem}
+.focus{display:block;color:var(--accent);min-height:1.6em;font-weight:600;margin-bottom:1.75rem}
+.focus::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{max-width:40rem;color:var(--muted);font-size:1.2rem;margin:0 0 2rem}
+.where{color:var(--muted);margin:0 0 1.5rem}
+.icons{display:flex;gap:.75rem}
+.icon{width:3rem;height:3rem;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);transition:background .15s,color .15s}
+.icon:hover{background:var(--accent);color:var(--accent-ink)}
+.icon svg{width:1.35rem;height:1.35rem;fill:currentColor}
+
+/* motion and scene */
+.hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>:nth-child(2){animation-delay:.12s}.hero>:nth-child(3){animation-delay:.24s}.hero>:nth-child(4){animation-delay:.36s}.hero>:nth-child(5){animation-delay:.46s}.hero>:nth-child(6){animation-delay:.56s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.icon{transition:background .15s,color .15s,transform .2s}
+.icon:hover{transform:translateY(-3px)}
+.chips li{transition:transform .15s,background .15s,color .15s}
+.chips li:hover{transform:translateY(-2px);background:var(--accent);color:var(--accent-ink)}
+.scene{border-top:1px solid var(--line);overflow:hidden;background:var(--sky2)}
+.scene svg{display:block;width:100%;height:clamp(13rem,30vw,22rem)}
+.scene .cloud{fill:var(--cloud);opacity:.9;animation:float 120s linear infinite}
+.scene .c2{animation-duration:180s;animation-delay:-90s}
+.scene .c3{animation-duration:150s;animation-delay:-40s}
+@keyframes float{from{transform:translateX(-320px)}to{transform:translateX(1450px)}}
+.scene .rip{fill:none;stroke:#fff;stroke-opacity:.4;stroke-width:2;stroke-linecap:round;animation:drift 9s linear infinite}
+.scene .r2{animation-duration:14s;animation-direction:reverse}
+.scene .r3{animation-duration:11s}
+@keyframes drift{to{transform:translateX(-120px)}}
+.scene .sun{fill:var(--sun);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.85}to{opacity:1}}
+.badge{flex:none;width:2.5rem;height:2.5rem;border-radius:9px;display:grid;place-items:center;font:700 1.25rem/1 var(--display);font-style:normal;background:var(--b);color:var(--f)}
+.panel .head{display:flex;gap:1rem;align-items:center;margin-bottom:1.5rem}
+.panel .head .meta{margin:0}
+.head .badge{width:3rem;height:3rem;font-size:1.5rem}
+
+/* sections */
+section{padding:4rem 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.1;margin:0 0 2rem}
+
+/* experience tabs */
+.exp{display:grid;grid-template-columns:17rem 1fr;gap:2.5rem}
+.tabs{display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.tab{all:unset;display:flex;align-items:center;gap:.8rem;cursor:pointer;padding:.9rem 1.1rem;margin-left:-2px;border-left:2px solid transparent}
+.tab b{display:block;font-family:var(--display);font-size:1.15rem}
+.tab span{color:var(--muted);font-size:.95rem}
+.tab:hover b{color:var(--accent)}
+.tab[aria-selected="true"]{border-left-color:var(--accent);background:var(--panel)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:2rem}
+.panel h3{font-family:var(--display);font-size:1.5rem;margin:0 0 .25rem;line-height:1.2}
+.panel .meta{color:var(--muted);margin:0 0 1.25rem}
+.panel ul{margin:0;padding-left:1.2rem;display:grid;gap:.85rem;max-width:46rem}
+.panel li::marker{color:var(--accent)}
+
+/* skills */
+.skills{display:grid;gap:0}
+.group{display:grid;grid-template-columns:17rem 1fr;gap:2.5rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.group:first-child{padding-top:0}
+.group:last-child{border-bottom:0}
+.group h3{font-family:var(--display);font-size:1.1rem;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips li{list-style:none;background:var(--chip);border-radius:6px;padding:.2rem .65rem;font-size:.95rem}
+.chips{margin:0;padding:0}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.edu h3{font-family:var(--display);font-size:1.25rem;margin:0 0 .25rem}
+.edu p{margin:0;color:var(--muted)}
+.edu h3 a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.edu h3 a:hover{color:var(--accent)}
+
+footer{border-top:1px solid var(--line);padding:2.5rem 0}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;color:var(--muted)}
+
+@media (max-width:800px){
+  .nav ul{display:none}
+  .hero{padding:3rem 0}
+  .exp,.group,.edu{grid-template-columns:1fr;gap:1rem}
+  .tabs{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--line)}
+  .tab{border-left:0;border-bottom:2px solid transparent;margin:0 0 -2px;white-space:nowrap}
+  .tab[aria-selected="true"]{border-bottom-color:var(--accent)}
+  .panel{padding:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top">Michael Harvey</a>
+    <div class="right">
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+      <button class="theme" id="theme" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Michael<br>Harvey</h1>
+    <p class="role">Senior AI & Data Scientist</p>
+    <span class="focus" id="focus" aria-live="off"></span>
+    <p class="lede">I have more than 10 years of experience building large-scale machine learning, predictive analytics, and generative AI solutions. I design LLM evaluation, RLHF, and RAG systems in Python, PySpark, and Databricks, and I turn complex statistical models into production-ready data products.</p>
+    <p class="where">Martinsville, Virginia</p>
+    <div class="icons">
+      <a class="icon" href="mailto:mikeh15170@gmail.com" aria-label="Email Michael Harvey on Gmail" title="Gmail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5zm2.3-.4L12 12l7.7-5.9a.5.5 0 0 0-.2-.1h-15a.5.5 0 0 0-.2.1zM20 8.2l-7.4 5.6a1 1 0 0 1-1.2 0L4 8.2v9.3c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5z"/></svg>
+      </a>
+      <a class="icon" href="https://linkedin.com/in/michael-harvey-197a159b/" target="_blank" rel="noopener noreferrer" aria-label="Michael Harvey on LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21h-4z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+        <linearGradient id="lakeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lake1)"/><stop offset="1" style="stop-color:var(--lake2)"/></linearGradient>
+        <clipPath id="lakeclip"><rect x="0" y="290" width="1200" height="70"/></clipPath>
+        <path id="midp" d="M0 260 L90 200 L180 250 L290 180 L400 255 L520 190 L620 250 L740 170 L860 250 L980 195 L1090 255 L1200 215 L1200 330 L0 330 Z"/>
+      </defs>
+      <rect width="1200" height="360" fill="url(#skyg)"/>
+      <circle class="sun" cx="900" cy="90" r="34"/>
+      <g class="cloud c1"><ellipse cx="200" cy="70" rx="50" ry="14"/><ellipse cx="235" cy="62" rx="34" ry="12"/><ellipse cx="170" cy="66" rx="30" ry="10"/></g>
+      <g class="cloud c2"><ellipse cx="500" cy="40" rx="44" ry="11"/><ellipse cx="528" cy="34" rx="28" ry="10"/></g>
+      <g class="cloud c3"><ellipse cx="700" cy="100" rx="40" ry="10"/><ellipse cx="724" cy="95" rx="26" ry="9"/></g>
+      <g id="far" fill="var(--m1)">
+        <path d="M0 230 L100 160 L190 210 L300 120 L420 205 L520 150 L640 215 L760 110 L880 200 L990 145 L1100 210 L1200 170 L1200 330 L0 330 Z"/>
+        <path fill="var(--snow)" d="M270 150 L300 120 L330 148 L312 142 L300 152 L288 143 Z M728 143 L760 110 L792 141 L775 135 L760 146 L744 136 Z"/>
+      </g>
+      <g id="mid" fill="var(--m2)"><use href="#midp"/></g>
+      <rect y="290" width="1200" height="70" fill="url(#lakeg)"/>
+      <g clip-path="url(#lakeclip)" fill="var(--m2)" opacity=".4"><use href="#midp" transform="translate(0,580) scale(1,-1)"/></g>
+      <path class="rip" d="M-120 305 H1320" stroke-dasharray="30 90"/>
+      <path class="rip r2" d="M-120 322 H1320" stroke-dasharray="70 50"/>
+      <path class="rip r3" d="M-120 342 H1320" stroke-dasharray="50 70"/>
+      <path fill="var(--m3)" d="M0 360 L0 250 L110 215 L230 270 L330 300 L330 360 Z M1200 360 L1200 240 L1080 205 L950 265 L860 300 L860 360 Z"/>
+    </svg>
+  </div>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <div class="exp">
+        <div class="tabs" role="tablist" aria-label="Employers" aria-orientation="vertical" id="tabs"></div>
+        <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills" id="skillList"></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education and certificates</h2>
+      <div class="edu">
+        <div>
+          <h3>Bachelor of Science, Computer Science</h3>
+          <p>Virginia Tech, 2011–2016</p>
+        </div>
+        <div>
+          <h3><a href="https://matlabacademy.mathworks.com/progress/share/certificate.html?id=636878ad-5602-4da3-aa55-d23bba53416d" target="_blank" rel="noopener noreferrer">MATLAB for Financial Applications</a></h3>
+          <p>MathWorks Training Services, course completion certificate, 01/2020</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Michael Harvey</span>
+    <div class="icons">
+      <a class="icon" href="mailto:mikeh15170@gmail.com" aria-label="Email Michael Harvey on Gmail" title="Gmail">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h15A2.5 2.5 0 0 1 22 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.5zm2.3-.4L12 12l7.7-5.9a.5.5 0 0 0-.2-.1h-15a.5.5 0 0 0-.2.1zM20 8.2l-7.4 5.6a1 1 0 0 1-1.2 0L4 8.2v9.3c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5z"/></svg>
+      </a>
+      <a class="icon" href="https://linkedin.com/in/michael-harvey-197a159b/" target="_blank" rel="noopener noreferrer" aria-label="Michael Harvey on LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4 0 4.75 2.63 4.75 6.05V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21h-4z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let first = true;
+const brand = {Databricks:["#ff3621","#ffffff","D"],Amazon:["#232f3e","#ff9900","a"],Oracle:["#c74634","#ffffff","O"],SolarWinds:["#f99d1c","#1b2430","S"]};
+function badge(co){
+  const i = document.createElement("i");
+  i.className = "badge"; i.setAttribute("aria-hidden","true");
+  i.style.setProperty("--b",brand[co][0]); i.style.setProperty("--f",brand[co][1]);
+  i.textContent = brand[co][2];
+  return i;
+}
+const jobs = [
+  { co:"Databricks", role:"Senior Data Scientist | AI & STEM Specialist", dates:"02/2025 – 11/2026", where:"Remote", pts:[
+    "Architected scalable machine learning pipelines using Python, PySpark, and Databricks to process 50+ TB of enterprise data, reducing data retrieval latency by 40% and accelerating time-to-insight for cross-functional teams.",
+    "Engineered predictive modeling workflows with advanced feature engineering and statistical validation, improving model accuracy by 18% and reducing false-positive rates by 25% across core business applications.",
+    "Deployed Retrieval-Augmented Generation (RAG) architectures and LLM prompt engineering frameworks, automating 30+ complex analytical workflows and cutting manual data synthesis time by 50%.",
+    "Spearheaded AI methodology documentation and model evaluation standards, establishing best practices adopted by 15+ data scientists that increased model deployment success rates by 20%."]},
+  { co:"Amazon", role:"AI Training Specialist (LLM Evaluation & Quality Assurance)", dates:"01/2023 – 01/2025", where:"Remote", pts:[
+    "Evaluated 100,000+ LLM-generated prompts and responses across diverse technical domains, enforcing strict factual consistency and reasoning guidelines to raise baseline model accuracy by 22%.",
+    "Orchestrated Reinforcement Learning from Human Feedback (RLHF) pipelines, ranking and annotating 50K+ preference datasets that optimized LLM alignment and reduced hallucination rates by 35%.",
+    "Streamlined data quality assurance protocols for unstructured training datasets, resolving 10,000+ labeling errors and hallucinations and improving downstream model training reliability by 28%.",
+    "Formulated evaluation rubrics for complex AI prompts, standardizing annotation protocols for a global team of 50+ reviewers and reaching 99% inter-annotator agreement."]},
+  { co:"Oracle", role:"Data Scientist", dates:"11/2018 – 12/2022", where:"Onsite", pts:[
+    "Built end-to-end data science solutions with Python, SQL, and Scikit-learn to analyze 5M+ customer records, driving a 12% increase in targeted campaign ROI.",
+    "Forecasted business outcomes using classification and regression algorithms, improving demand prediction accuracy by 15% and optimizing inventory allocation.",
+    "Automated ETL data preparation pipelines integrating 20+ disparate structured and unstructured sources, reducing manual data cleaning by 60% and ensuring 99.9% data integrity."]},
+  { co:"SolarWinds", role:"Data Analyst | Data Science Associate", dates:"06/2016 – 10/2018", where:"Onsite", pts:[
+    "Analyzed 2M+ structured data points using SQL and Python to identify operational bottlenecks, recommending process optimizations that saved 150+ manual hours annually.",
+    "Produced interactive Tableau and Power BI dashboards tracking 30+ KPIs, helping executive leadership monitor real-time performance and speed up decision-making by 25%.",
+    "Ran Exploratory Data Analysis (EDA) and statistical validation checks, reducing reporting discrepancies by 40% and establishing a single source of truth for cross-departmental analytics."]}
+];
+
+const skills = {
+  "Data science and analytics":["Data Science","Data Analytics","Data Mining","Data Cleaning","Data Processing","Data Modeling","Exploratory Data Analysis (EDA)","Statistical Analysis","Predictive Analytics","Data Visualization","Business Intelligence","Data Interpretation"],
+  "Artificial intelligence and machine learning":["Artificial Intelligence (AI)","Machine Learning","Deep Learning","Generative AI","Large Language Models (LLMs)","Natural Language Processing (NLP)","Neural Networks","Predictive Modeling","Model Training","Model Evaluation","Model Fine-Tuning","Prompt Engineering"],
+  "AI training and data quality":["LLM Training","AI Data Annotation","Data Labeling","AI Model Evaluation","RLHF","Human-in-the-Loop (HITL)","Quality Assurance","Dataset Preparation","Response Evaluation","Data Validation","Hallucination Detection"],
+  "STEM and mathematics":["STEM","Applied Mathematics","Statistics","Calculus","Linear Algebra","Probability","Mathematical Modeling","Scientific Computing","Quantitative Analysis","Logical Reasoning","Scientific Research"],
+  "Programming and software":["Python","R","SQL","Java","JavaScript","C++","Data Structures","Algorithms","Object-Oriented Programming","API Integration","Software Development","Automation","Git","GitHub"],
+  "Data science tools and platforms":["Pandas","NumPy","Scikit-learn","TensorFlow","PyTorch","Jupyter Notebook","Google Colab","Tableau","Power BI","Microsoft Excel","PostgreSQL","MySQL","MongoDB","AWS","Google Cloud Platform"]
+};
+
+/* experience tabs */
+const tabs = document.getElementById("tabs"), panel = document.getElementById("panel");
+function select(i, focus){
+  [...tabs.children].forEach((t,n)=>{
+    const on = n===i;
+    t.setAttribute("aria-selected", on);
+    t.tabIndex = on ? 0 : -1;
+    if(on && focus) t.focus();
+  });
+  const j = jobs[i];
+  panel.setAttribute("aria-labelledby","tab"+i);
+  panel.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = j.role + ", " + j.co;
+  const m = document.createElement("p"); m.className = "meta"; m.textContent = j.dates + " | " + j.where;
+  const ul = document.createElement("ul");
+  j.pts.forEach(p=>{ const li = document.createElement("li"); li.textContent = p; ul.appendChild(li); });
+  const head = document.createElement("div"); head.className = "head";
+  const txt = document.createElement("div"); txt.append(h,m);
+  head.append(badge(j.co),txt);
+  panel.append(head,ul);
+  if(!first && !reduce) panel.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:320,easing:"ease-out"});
+  first = false;
+}
+jobs.forEach((j,i)=>{
+  const b = document.createElement("button");
+  b.className = "tab"; b.id = "tab"+i; b.setAttribute("role","tab");
+  const t = document.createElement("div");
+  t.innerHTML = "<b></b><span></span>";
+  t.querySelector("b").textContent = j.co;
+  t.querySelector("span").textContent = j.dates;
+  b.append(badge(j.co),t);
+  b.addEventListener("click",()=>select(i,false));
+  b.addEventListener("keydown",e=>{
+    const k = e.key, n = jobs.length;
+    if(["ArrowDown","ArrowRight"].includes(k)){e.preventDefault();select((i+1)%n,true)}
+    if(["ArrowUp","ArrowLeft"].includes(k)){e.preventDefault();select((i-1+n)%n,true)}
+  });
+  tabs.appendChild(b);
+});
+select(0,false);
+
+/* skills */
+const list = document.getElementById("skillList");
+Object.entries(skills).forEach(([name,items])=>{
+  const g = document.createElement("div"); g.className = "group";
+  const h = document.createElement("h3"); h.textContent = name;
+  const ul = document.createElement("ul"); ul.className = "chips";
+  items.forEach(s=>{ const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+  g.append(h,ul); list.appendChild(g);
+});
+
+/* rotating focus line (one load moment; static if reduced motion) */
+const phrases = ["LLM training and evaluation","RLHF and RAG systems","Machine learning at scale","Predictive analytics"];
+const focus = document.getElementById("focus");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+  focus.textContent = phrases.join(", ");
+}else{
+  let p = 0, c = 0, del = false;
+  (function tick(){
+    const w = phrases[p];
+    c += del ? -1 : 1;
+    focus.textContent = w.slice(0,c);
+    let wait = del ? 28 : 55;
+    if(!del && c===w.length){ del = true; wait = 1600; }
+    else if(del && c===0){ del = false; p = (p+1)%phrases.length; wait = 300; }
+    setTimeout(tick, wait);
+  })();
+}
+
+/* scroll reveal and parallax */
+if(!reduce){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.15});
+  document.querySelectorAll("section h2, .exp, .group, .edu > div").forEach(el=>{ el.classList.add("reveal"); io.observe(el); });
+  const far = document.getElementById("far"), mid = document.getElementById("mid"), scene = document.querySelector(".scene");
+  addEventListener("scroll",()=>{
+    const r = scene.getBoundingClientRect();
+    if(r.bottom<0 || r.top>innerHeight) return;
+    const d = r.top - innerHeight/2;
+    far.style.transform = "translateY("+(d*0.04)+"px)";
+    mid.style.transform = "translateY("+(d*0.08)+"px)";
+  },{passive:true});
+}
+
+/* theme toggle */
+const root = document.documentElement;
+document.getElementById("theme").addEventListener("click",()=>{
+  const dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
